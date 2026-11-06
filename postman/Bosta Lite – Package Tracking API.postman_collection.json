@@ -1,0 +1,865 @@
+{
+  "info": {
+    "_postman_id": "7dc87974-8398-4a63-858b-7b289c00cf79",
+    "name": "Bosta Lite – Package Tracking API",
+    "description": "All endpoints of the Bosta Lite (Phase 1) backend, filled with real data from the local database.\n\nAccounts: admin@gmail.com (admin, id 1), sherif@gmail.com (business owner, id 25), courier2@gmail.com (courierTwo, courier id 27).\n\nThe bearer tokens expire 24 hours after they were issued. When a request returns 401, send the matching Login request and paste the new token into that request's Authorization tab.\n\nRequests that change data (cancel, accept, decline, status updates, reassign, delete) act on real orders, so order statuses change after you send them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41576729"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register business owner",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mona Adel\",\n  \"email\": \"mona.adel@gmail.com\",\n  \"phone\": \"01112345678\",\n  \"password\": \"Mona2026pass\",\n  \"role\": \"user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Feature #1. Creates a new business owner account. Returns 409 if the email is already registered."
+          },
+          "response": []
+        },
+        {
+          "name": "Register courier",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karim Fathy\",\n  \"email\": \"karim.fathy@gmail.com\",\n  \"phone\": \"01223456789\",\n  \"password\": \"Karim2026pass\",\n  \"role\": \"courier\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Feature #1 with the courier role. Returns 409 if the email is already registered."
+          },
+          "response": []
+        },
+        {
+          "name": "Login business owner",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sherif@gmail.com\",\n  \"password\": \"sherif117\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Feature #2. Returns a token for sherif."
+          },
+          "response": []
+        },
+        {
+          "name": "Login courier",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"courier2@gmail.com\",\n  \"password\": \".9e3J@nEj!q_Nzf\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Returns a token for courierTwo."
+          },
+          "response": []
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"admin12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Returns a token for the admin account."
+          },
+          "response": []
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJ1c2VyIiwic3ViIjoiMjUifQ.CBjCUHdLxao89y20rEaagaPvmMJvawQ2zTJLB0Jmlhg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/auth/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "The logged-in account (sherif)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJ1c2VyIiwic3ViIjoiMjUifQ.CBjCUHdLxao89y20rEaagaPvmMJvawQ2zTJLB0Jmlhg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup_address\": \"15 Gamal Abdel Nasser St, Heliopolis, Cairo\",\n  \"dropoff_address\": \"8 Mohamed Farid St, Dokki, Giza\",\n  \"recipient_name\": \"Youssef Hassan\",\n  \"recipient_phone\": \"01098765432\",\n  \"package_description\": \"Two cotton hoodies, size L\",\n  \"package_weight_kg\": 1.2,\n  \"delivery_fee\": 65,\n  \"delivery_date\": \"2026-11-20\",\n  \"delivery_time_slot\": \"afternoon\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Features #3/#4. Creates an order for sherif; it is auto-assigned to the courier with the fewest active orders. The delivery date must be between today and 30 days ahead."
+          },
+          "response": []
+        },
+        {
+          "name": "My orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJ1c2VyIiwic3ViIjoiMjUifQ.CBjCUHdLxao89y20rEaagaPvmMJvawQ2zTJLB0Jmlhg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/orders/mine",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "orders",
+                "mine"
+              ]
+            },
+            "description": "Feature #5. All of sherif's orders."
+          },
+          "response": []
+        },
+        {
+          "name": "Order details",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJ1c2VyIiwic3ViIjoiMjUifQ.CBjCUHdLxao89y20rEaagaPvmMJvawQ2zTJLB0Jmlhg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/orders/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "orders",
+                "3"
+              ]
+            },
+            "description": "Feature #6. Order #3 with courier info and status history."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJ1c2VyIiwic3ViIjoiMjUifQ.CBjCUHdLxao89y20rEaagaPvmMJvawQ2zTJLB0Jmlhg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/orders/2/cancel",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "orders",
+                "2",
+                "cancel"
+              ]
+            },
+            "description": "Feature #6. Cancels order #2 (currently assigned). Only pending or assigned orders can be cancelled."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List couriers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/couriers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "couriers"
+              ]
+            },
+            "description": "All couriers with their active order count."
+          },
+          "response": []
+        },
+        {
+          "name": "All orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ]
+            },
+            "description": "Feature #9. Every order in the system."
+          },
+          "response": []
+        },
+        {
+          "name": "All orders – filter by status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/orders?status=assigned",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "assigned"
+                }
+              ]
+            },
+            "description": "Feature #9. Status: pending | assigned | accepted | picked_up | in_transit | delivered | cancelled."
+          },
+          "response": []
+        },
+        {
+          "name": "Update order status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_transit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/orders/3/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "3",
+                "status"
+              ]
+            },
+            "description": "Feature #9. Admins can set any status on an order."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/orders/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "orders",
+                "1"
+              ]
+            },
+            "description": "Feature #9. Permanently deletes order #1 and its history."
+          },
+          "response": []
+        },
+        {
+          "name": "Courier assignments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/admin/assignments",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "assignments"
+              ]
+            },
+            "description": "Feature #10. Active orders with their courier."
+          },
+          "response": []
+        },
+        {
+          "name": "Reassign order to courier",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJhZG1pbiIsInN1YiI6IjEifQ.vkvmrY0qUumZpcB4OxRvsDIPcm4ABTevmetcBO1uT_U",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courier_id\": 27\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/admin/assignments/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "admin",
+                "assignments",
+                "2"
+              ]
+            },
+            "description": "Feature #10. Gives order #2 to courierTwo (id 27). The courier must accept it again."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Courier",
+      "item": [
+        {
+          "name": "Assigned orders",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJjb3VyaWVyIiwic3ViIjoiMjcifQ.HtrvoaDMaOri6sw1m_-Ssm4MmeVTUrKZ3tkWVY3yLhw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/courier/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courier",
+                "orders"
+              ]
+            },
+            "description": "Feature #7. Orders assigned to courierTwo."
+          },
+          "response": []
+        },
+        {
+          "name": "Accept order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJjb3VyaWVyIiwic3ViIjoiMjcifQ.HtrvoaDMaOri6sw1m_-Ssm4MmeVTUrKZ3tkWVY3yLhw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/courier/orders/2/accept",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courier",
+                "orders",
+                "2",
+                "accept"
+              ]
+            },
+            "description": "Feature #7. Accepts order #2. It must be assigned to courierTwo first (see Admin → Reassign order to courier)."
+          },
+          "response": []
+        },
+        {
+          "name": "Decline order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJjb3VyaWVyIiwic3ViIjoiMjcifQ.HtrvoaDMaOri6sw1m_-Ssm4MmeVTUrKZ3tkWVY3yLhw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/courier/orders/2/decline",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courier",
+                "orders",
+                "2",
+                "decline"
+              ]
+            },
+            "description": "Feature #7. Declines order #2 instead of accepting it; it goes back to pending with no courier."
+          },
+          "response": []
+        },
+        {
+          "name": "Update status → in_transit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJjb3VyaWVyIiwic3ViIjoiMjcifQ.HtrvoaDMaOri6sw1m_-Ssm4MmeVTUrKZ3tkWVY3yLhw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"in_transit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/courier/orders/3/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courier",
+                "orders",
+                "3",
+                "status"
+              ]
+            },
+            "description": "Feature #8. Order #3 is picked_up, so the next step is in_transit."
+          },
+          "response": []
+        },
+        {
+          "name": "Update status → delivered",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3OTQwNzI5NDksInJvbGUiOiJjb3VyaWVyIiwic3ViIjoiMjcifQ.HtrvoaDMaOri6sw1m_-Ssm4MmeVTUrKZ3tkWVY3yLhw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/courier/orders/3/status",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "courier",
+                "orders",
+                "3",
+                "status"
+              ]
+            },
+            "description": "Feature #8. After in_transit, mark order #3 delivered."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
