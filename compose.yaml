@@ -1,0 +1,73 @@
+name: bosta-lite
+
+services:
+  database:
+    build: ./database
+    image: docker.io/${DOCKERHUB_USER:-bostalite}/bosta-lite-database:1.0
+    environment:
+      POSTGRES_DB: bosta_lite
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - backend_net
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: docker.io/${DOCKERHUB_USER:-bostalite}/bosta-lite-backend:1.0
+    environment:
+      PORT: "8080"
+      DB_HOST: database
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_NAME: bosta_lite
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      ADMIN_EMAIL: admin@gmail.com
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      CORS_ORIGIN: http://localhost:5173
+    secrets:
+      - db_password
+      - jwt_secret
+      - admin_password
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+    networks:
+      - backend_net
+      - frontend_net
+    restart: on-failure
+
+  frontend:
+    build: ./frontend
+    image: docker.io/${DOCKERHUB_USER:-bostalite}/bosta-lite-frontend:1.0
+    environment:
+      BACKEND_HOST: backend
+      BACKEND_PORT: "8080"
+    ports:
+      - "5173:8080"
+    depends_on:
+      - backend
+    networks:
+      - frontend_net
+    restart: unless-stopped
+
+networks:
+  backend_net:
+  frontend_net:
+
+volumes:
+  db_data:
+
+secrets:
+  db_password:
+    external: true
+  jwt_secret:
+    external: true
+  admin_password:
+    external: true

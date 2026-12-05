@@ -1,0 +1,8 @@
+FROM docker.io/library/postgres:16-alpine
+ENV POSTGRES_DB=bosta_lite \
+    POSTGRES_USER=postgres
+# Schema scripts run once, on first start with an empty volume
+COPY --chown=postgres:postgres init/ /docker-entrypoint-initdb.d/
+EXPOSE 5432
+HEALTHCHECK --interval=10s --timeout=5s --retries=5 \
+  CMD pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB" || exit 1
