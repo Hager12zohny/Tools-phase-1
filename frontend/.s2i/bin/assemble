@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+echo "---> Installing application source"
+cp -Rf /tmp/src/. ./
+rm -rf /tmp/src
+echo "---> npm ci"
+npm ci --include=dev --no-audit --no-fund
+echo "---> npm run build"
+npm run build
+echo "---> npm prune --omit=dev"
+npm prune --omit=dev
+fix-permissions ./ >/dev/null 2>&1 || true

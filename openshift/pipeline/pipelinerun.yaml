@@ -1,0 +1,26 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: bosta-lite-deploy-
+  labels:
+    app.kubernetes.io/part-of: bosta-lite
+spec:
+  pipelineRef:
+    name: bosta-lite-deploy
+  params:
+    - name: git-url
+      value: https://github.com/Hager12zohny/Tools-phase-1.git
+    - name: git-revision
+      value: phase-3
+    - name: build-mode
+      value: docker
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  workspaces:
+    - name: source
+      volumeClaimTemplate:
+        spec:
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 500Mi

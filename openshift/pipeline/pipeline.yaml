@@ -1,0 +1,118 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: bosta-lite-deploy
+  labels:
+    app.kubernetes.io/part-of: bosta-lite
+spec:
+  params:
+    - name: git-url
+      type: string
+      description: GitHub repository to deploy
+    - name: git-revision
+      type: string
+      default: phase-3
+    - name: build-mode
+      type: string
+      default: docker
+      description: '"docker" (Containerfiles) or "s2i" (Source-to-Image) BuildConfigs'
+  workspaces:
+    - name: source
+  tasks:
+    - name: fetch-source
+      workspaces:
+        - {name: source, workspace: source}
+      params:
+        - {name: url, value: $(params.git-url)}
+        - {name: revision, value: $(params.git-revision)}
+      taskSpec:
+        params:
+          - name: url
+          - name: revision
+        workspaces:
+          - name: source
+        steps:
+          - name: clone
+            image: docker.io/alpine/git:v2.45.2
+            env:
+              - {name: HOME, value: /tekton/home}
+            script: |
+              #!/bin/sh
+              set -eu
+              cd "$(workspaces.source.path)"
+              rm -rf ./* ./.[!.]* 2>/dev/null || true
+              git clone --depth 1 --branch "$(params.revision)" "$(params.url)" .
+              git log -1 --oneline
+
+    - name: apply-manifests
+      runAfter: [fetch-source]
+      workspaces:
+        - {name: source, workspace: source}
+      params:
+        - {name: url, value: $(params.git-url)}
+        - {name: revision, value: $(params.git-revision)}
+        - {name: mode, value: $(params.build-mode)}
+      taskSpec:
+        params:
+          - name: url
+          - name: revision
+          - name: mode
+        workspaces:
+          - name: source
+        steps:
+          - name: apply
+            image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+            script: |
+              #!/bin/bash
+              set -euo pipefail
+              cd "$(workspaces.source.path)"
+              oc get secret bosta-lite-secrets >/dev/null || {
+                echo "Secret bosta-lite-secrets is missing: create it first (see README)"; exit 1; }
+              oc apply -f openshift/app/
+              sed -e "s#uri: .*#uri: $(params.url)#" \
+                  -e "s#ref: .*#ref: $(params.revision)#" \
+                  "openshift/builds/$(params.mode)/buildconfigs.yaml" | oc apply -f -
+
+    - name: build-backend
+      runAfter: [apply-manifests]
+      params:
+        - {name: mode, value: $(params.build-mode)}
+      taskSpec:
+        params:
+          - name: mode
+        steps:
+          - name: build
+            image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+            script: |
+              #!/bin/bash
+              set -euo pipefail
+              oc start-build "backend-$(params.mode)" --follow --wait
+
+    - name: build-frontend
+      runAfter: [apply-manifests]
+      params:
+        - {name: mode, value: $(params.build-mode)}
+      taskSpec:
+        params:
+          - name: mode
+        steps:
+          - name: build
+            image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+            script: |
+              #!/bin/bash
+              set -euo pipefail
+              oc start-build "frontend-$(params.mode)" --follow --wait
+
+    - name: verify-rollout
+      runAfter: [build-backend, build-frontend]
+      taskSpec:
+        steps:
+          - name: rollout
+            image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+            script: |
+              #!/bin/bash
+              set -euo pipefail
+              for d in database backend frontend; do
+                oc rollout status "deployment/$d" --timeout=5m
+              done
+              echo "Application URL: https://$(oc get route frontend -o jsonpath='{.spec.host}')"

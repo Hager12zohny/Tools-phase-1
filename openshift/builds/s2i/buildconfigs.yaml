@@ -1,0 +1,57 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: backend-s2i
+  labels:
+    app: backend
+    app.kubernetes.io/part-of: bosta-lite
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/Hager12zohny/Tools-phase-1.git
+      ref: phase-3
+    contextDir: backend
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: DockerImage
+        name: registry.access.redhat.com/ubi9/go-toolset:latest
+  output:
+    to:
+      kind: ImageStreamTag
+      name: backend:latest
+  triggers:
+    - type: ConfigChange
+  resources:
+    limits: {cpu: "1", memory: 1Gi}
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: frontend-s2i
+  labels:
+    app: frontend
+    app.kubernetes.io/part-of: bosta-lite
+spec:
+  source:
+    type: Git
+    git:
+      uri: https://github.com/Hager12zohny/Tools-phase-1.git
+      ref: phase-3
+    contextDir: frontend
+  strategy:
+    type: Source
+    sourceStrategy:
+      from:
+        kind: DockerImage
+        name: registry.access.redhat.com/ubi9/nodejs-20:latest
+  output:
+    to:
+      kind: ImageStreamTag
+      name: frontend:latest
+  triggers:
+    - type: ConfigChange
+  resources:
+    limits: {cpu: "1", memory: 1Gi}
